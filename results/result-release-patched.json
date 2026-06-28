@@ -1,0 +1,240 @@
+{
+  "label": "PATCHED",
+  "relayPath": "/private/tmp/claude-501/-Users-mars-dev-crepe-yoshi/b76a2538-6a22-4bc3-9931-1ef2b86e3cd5/scratchpad/relay-gc-repo/vendor/relay-runtime-patched",
+  "messagesPerRoom": 300,
+  "retention": {
+    "scenario": "retention-while-subscribed",
+    "seenRecords": 602,
+    "survivedWhileSubscribed": true,
+    "recordsWhileSubscribed": 603,
+    "recordsAfterUnmount": 2,
+    "connectionCollected": true,
+    "userStillThere": true
+  },
+  "releaseBuffer0": {
+    "scenario": "release-after-unmount (buffer=0)",
+    "baseline": 1,
+    "mountedPeak": 603,
+    "finalRecords": 0,
+    "samples": [
+      {
+        "cycle": 0,
+        "records": 0,
+        "heapMB": 5.5
+      },
+      {
+        "cycle": 100,
+        "records": 0,
+        "heapMB": 5.77
+      },
+      {
+        "cycle": 200,
+        "records": 0,
+        "heapMB": 5.79
+      },
+      {
+        "cycle": 300,
+        "records": 0,
+        "heapMB": 5.79
+      },
+      {
+        "cycle": 400,
+        "records": 0,
+        "heapMB": 5.79
+      },
+      {
+        "cycle": 500,
+        "records": 0,
+        "heapMB": 5.8
+      },
+      {
+        "cycle": 600,
+        "records": 0,
+        "heapMB": 5.89
+      },
+      {
+        "cycle": 700,
+        "records": 0,
+        "heapMB": 5.74
+      },
+      {
+        "cycle": 800,
+        "records": 0,
+        "heapMB": 5.87
+      },
+      {
+        "cycle": 900,
+        "records": 0,
+        "heapMB": 5.87
+      },
+      {
+        "cycle": 1000,
+        "records": 0,
+        "heapMB": 5.87
+      },
+      {
+        "cycle": 1100,
+        "records": 0,
+        "heapMB": 5.89
+      },
+      {
+        "cycle": 1200,
+        "records": 0,
+        "heapMB": 5.75
+      },
+      {
+        "cycle": 1300,
+        "records": 0,
+        "heapMB": 5.87
+      },
+      {
+        "cycle": 1400,
+        "records": 0,
+        "heapMB": 5.88
+      },
+      {
+        "cycle": 1500,
+        "records": 0,
+        "heapMB": 5.88
+      },
+      {
+        "cycle": 1600,
+        "records": 0,
+        "heapMB": 5.89
+      },
+      {
+        "cycle": 1700,
+        "records": 0,
+        "heapMB": 5.75
+      },
+      {
+        "cycle": 1800,
+        "records": 0,
+        "heapMB": 5.88
+      },
+      {
+        "cycle": 1900,
+        "records": 0,
+        "heapMB": 5.88
+      },
+      {
+        "cycle": 1999,
+        "records": 0,
+        "heapMB": 5.88
+      }
+    ]
+  },
+  "releaseBuffer10": {
+    "scenario": "release-after-unmount (buffer=10)",
+    "baseline": 1,
+    "mountedPeak": 6623,
+    "finalRecords": 6021,
+    "samples": [
+      {
+        "cycle": 0,
+        "records": 603,
+        "heapMB": 5.99
+      },
+      {
+        "cycle": 100,
+        "records": 6021,
+        "heapMB": 7.33
+      },
+      {
+        "cycle": 200,
+        "records": 6021,
+        "heapMB": 7.35
+      },
+      {
+        "cycle": 300,
+        "records": 6021,
+        "heapMB": 7.36
+      },
+      {
+        "cycle": 400,
+        "records": 6021,
+        "heapMB": 7.38
+      },
+      {
+        "cycle": 500,
+        "records": 6021,
+        "heapMB": 7.34
+      },
+      {
+        "cycle": 600,
+        "records": 6021,
+        "heapMB": 7.29
+      },
+      {
+        "cycle": 700,
+        "records": 6021,
+        "heapMB": 7.34
+      },
+      {
+        "cycle": 800,
+        "records": 6021,
+        "heapMB": 7.45
+      },
+      {
+        "cycle": 900,
+        "records": 6021,
+        "heapMB": 7.47
+      },
+      {
+        "cycle": 1000,
+        "records": 6021,
+        "heapMB": 7.49
+      },
+      {
+        "cycle": 1100,
+        "records": 6021,
+        "heapMB": 7.54
+      },
+      {
+        "cycle": 1200,
+        "records": 6021,
+        "heapMB": 7.46
+      },
+      {
+        "cycle": 1300,
+        "records": 6021,
+        "heapMB": 7.47
+      },
+      {
+        "cycle": 1400,
+        "records": 6021,
+        "heapMB": 7.6
+      },
+      {
+        "cycle": 1500,
+        "records": 6021,
+        "heapMB": 7.61
+      },
+      {
+        "cycle": 1600,
+        "records": 6021,
+        "heapMB": 7.62
+      },
+      {
+        "cycle": 1700,
+        "records": 6021,
+        "heapMB": 7.65
+      },
+      {
+        "cycle": 1800,
+        "records": 6021,
+        "heapMB": 7.49
+      },
+      {
+        "cycle": 1900,
+        "records": 6021,
+        "heapMB": 7.5
+      },
+      {
+        "cycle": 1999,
+        "records": 6021,
+        "heapMB": 7.57
+      }
+    ]
+  }
+}

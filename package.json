@@ -1,0 +1,15 @@
+{
+  "name": "relay-gc-subscription-retention-experiment",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Runtime memory experiment for the relay-runtime GC subscription-retention patch (PJM-1430)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "experiment": "node scripts/run.mjs"
+  },
+  "dependencies": {
+    "relay-runtime": "21.0.1"
+  }
+}

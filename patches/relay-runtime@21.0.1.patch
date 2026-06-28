@@ -1,0 +1,118 @@
+diff --git a/lib/store/RelayModernStore.js b/lib/store/RelayModernStore.js
+index 55593a2f6e36fe5add18092ccf802361abc0ea9d..f37c0c8bf3daa0d4262d2098d158fda0d5872b99 100644
+--- a/lib/store/RelayModernStore.js
++++ b/lib/store/RelayModernStore.js
+@@ -563,6 +563,13 @@ var RelayModernStore = /*#__PURE__*/function () {
+       } finally {
+         _iterator3.f();
+       }
++      // PJM-1430: also retain records that an active subscription (a mounted
++      // fragment) is currently reading. Retained operations are not the only
++      // reachability roots: an observed fragment may read a record that no
++      // retained operation selects (e.g. a connection kept alive only by the
++      // page query that just got released). Without this, GC can collect data
++      // out from under a live fragment, yielding a partial read / crash.
++      this._storeSubscriptions.markReferences(references);
+       var storeIDs = this._recordSource.getRecordIDs();
+       for (var ii = 0; ii < storeIDs.length; ii++) {
+         var dataID = storeIDs[ii];
+diff --git a/lib/store/RelayStoreSubscriptions.js b/lib/store/RelayStoreSubscriptions.js
+index 35a861bc707139d35989f9ea50b0a64db5ab8f59..d9bdbbaf59502128f592a5d8bd87338d8ae3b1ce 100644
+--- a/lib/store/RelayStoreSubscriptions.js
++++ b/lib/store/RelayStoreSubscriptions.js
+@@ -144,6 +144,20 @@ var RelayStoreSubscriptions = /*#__PURE__*/function () {
+   _proto.size = function size() {
+     return this._subscriptions.size;
+   };
++  // PJM-1430: mark every record currently read by an active subscription as a
++  // GC root. RelayModernStore._collect() otherwise computes reachability only
++  // from retained operations, so a record an observed (mounted) fragment is
++  // still reading can be collected whenever a *different* retained operation
++  // keeps its parent alive without selecting it (partial read). Each
++  // subscription's snapshot.seenRecords is exactly the set of records backing
++  // its rendered data; treating them as roots restores "observed ⇒ retained".
++  _proto.markReferences = function markReferences(references) {
++    this._subscriptions.forEach(function (subscription) {
++      subscription.snapshot.seenRecords.forEach(function (dataID) {
++        references.add(dataID);
++      });
++    });
++  };
+   return RelayStoreSubscriptions;
+ }();
+ module.exports = RelayStoreSubscriptions;
+\ No newline at end of file
+diff --git a/store/RelayModernStore.js.flow b/store/RelayModernStore.js.flow
+index 14378e5893a3040b3b853c10bb039787fec2670c..1a95f00cf737bc9cb18ece144974ad2ddb8a574d 100644
+--- a/store/RelayModernStore.js.flow
++++ b/store/RelayModernStore.js.flow
+@@ -907,6 +907,14 @@ class RelayModernStore implements Store {
+         }
+       }
+ 
++      // PJM-1430: also retain records that an active subscription (a mounted
++      // fragment) is currently reading. Retained operations are not the only
++      // reachability roots: an observed fragment may read a record that no
++      // retained operation selects (e.g. a connection kept alive only by the
++      // page query that just got released). Without this, GC can collect data
++      // out from under a live fragment, yielding a partial read / crash.
++      this._storeSubscriptions.markReferences(references);
++
+       // NOTE: It may be tempting to use `this._recordSource.clear()`
+       // when no references are found, but that would prevent calling
+       // maybeResolverSubscription() on any records that have an active
+diff --git a/store/RelayStoreSubscriptions.js.flow b/store/RelayStoreSubscriptions.js.flow
+index a2873a57896f7fff71c72f6d1128ab9a0729a56e..13b2f1bf7de05d1c4ac5eed4689c086c546ab707 100644
+--- a/store/RelayStoreSubscriptions.js.flow
++++ b/store/RelayStoreSubscriptions.js.flow
+@@ -11,7 +11,7 @@
+ 
+ 'use strict';
+ 
+-import type {Disposable} from '../util/RelayRuntimeTypes';
++import type {DataID, Disposable} from '../util/RelayRuntimeTypes';
+ import type {
+   DataIDSet,
+   LogFunction,
+@@ -263,6 +263,23 @@ class RelayStoreSubscriptions implements StoreSubscriptions {
+   size(): number {
+     return this._subscriptions.size;
+   }
++
++  /**
++   * PJM-1430: mark every record currently read by an active subscription as a
++   * GC root. RelayModernStore._collect() otherwise computes reachability only
++   * from retained operations, so a record an observed (mounted) fragment is
++   * still reading can be collected whenever a *different* retained operation
++   * keeps its parent alive without selecting it (a "partial read"). Each
++   * subscription's `snapshot.seenRecords` is exactly the set of records backing
++   * its rendered data; treating them as roots restores "observed ⇒ retained".
++   */
++  markReferences(references: Set<DataID>): void {
++    this._subscriptions.forEach(subscription => {
++      subscription.snapshot.seenRecords.forEach(dataID => {
++        references.add(dataID);
++      });
++    });
++  }
+ }
+ 
+ module.exports = RelayStoreSubscriptions;
+diff --git a/store/RelayStoreTypes.js.flow b/store/RelayStoreTypes.js.flow
+index 51947d8dec2c246b2f22a228a6e6ad0819cc04dc..2a349ca7d437ed3514c75d856637d1044c291cba 100644
+--- a/store/RelayStoreTypes.js.flow
++++ b/store/RelayStoreTypes.js.flow
+@@ -441,6 +441,13 @@ export interface StoreSubscriptions {
+    * returns the number of subscriptions
+    */
+   size(): number;
++
++  /**
++   * PJM-1430: add every record read by an active subscription to `references`,
++   * so RelayModernStore's GC treats observed (mounted) fragment data as
++   * reachable even when no retained operation selects it.
++   */
++  markReferences(references: Set<DataID>): void;
+ }
+ 
+ /**

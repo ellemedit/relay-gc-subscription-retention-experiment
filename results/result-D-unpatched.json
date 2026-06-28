@@ -1,0 +1,167 @@
+{
+  "label": "UNPATCHED",
+  "d1_buffer0": {
+    "test": "D1 churn-with-live-sub (buffer=0)",
+    "cycles": 2000,
+    "survivedWhileLiveCount": 0,
+    "finalRecords": 0,
+    "samples": [
+      {
+        "cycle": 0,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.44
+      },
+      {
+        "cycle": 133,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.73
+      },
+      {
+        "cycle": 266,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.74
+      },
+      {
+        "cycle": 399,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.75
+      },
+      {
+        "cycle": 532,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.83
+      },
+      {
+        "cycle": 665,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.82
+      },
+      {
+        "cycle": 798,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.84
+      },
+      {
+        "cycle": 931,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.82
+      },
+      {
+        "cycle": 1064,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.84
+      },
+      {
+        "cycle": 1197,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.83
+      },
+      {
+        "cycle": 1330,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.84
+      },
+      {
+        "cycle": 1463,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.83
+      },
+      {
+        "cycle": 1596,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.84
+      },
+      {
+        "cycle": 1729,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.84
+      },
+      {
+        "cycle": 1862,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.71
+      },
+      {
+        "cycle": 1995,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.83
+      },
+      {
+        "cycle": 1999,
+        "liveSize": 0,
+        "afterDispose": 0,
+        "heapMB": 5.83
+      }
+    ]
+  },
+  "d2_buffer0": {
+    "test": "D2 accumulate-then-release (K=200, buffer=0)",
+    "peakRecords": 0,
+    "peakHeap": 26.2,
+    "afterReleaseAllRecords": 0,
+    "afterReleaseAllHeapMB": 26.19,
+    "growth": [
+      {
+        "mounted": 1,
+        "records": 0,
+        "heapMB": 5.8
+      },
+      {
+        "mounted": 26,
+        "records": 0,
+        "heapMB": 8.49
+      },
+      {
+        "mounted": 51,
+        "records": 0,
+        "heapMB": 11.15
+      },
+      {
+        "mounted": 76,
+        "records": 0,
+        "heapMB": 13.83
+      },
+      {
+        "mounted": 101,
+        "records": 0,
+        "heapMB": 16.26
+      },
+      {
+        "mounted": 126,
+        "records": 0,
+        "heapMB": 18.75
+      },
+      {
+        "mounted": 151,
+        "records": 0,
+        "heapMB": 21.25
+      },
+      {
+        "mounted": 176,
+        "records": 0,
+        "heapMB": 23.78
+      },
+      {
+        "mounted": 200,
+        "records": 0,
+        "heapMB": 26.2
+      }
+    ]
+  }
+}
